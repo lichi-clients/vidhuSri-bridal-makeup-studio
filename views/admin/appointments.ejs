@@ -1,0 +1,31 @@
+<%- include('_top', { pageTitle: 'Appointments' }) %>
+<div class="topbar"><h1><%= f.date ? 'Diary · ' + fmtDate(f.date) : 'Appointments & enquiries' %></h1>
+  <div class="actions"><a class="btn gold" href="/admin/appointments/new<%= f.date ? '?date=' + f.date : '' %>">+ Add booking</a><a class="btn light" href="/admin/appointments.csv">⬇ Download CSV</a></div></div>
+<% if (f.date) { %><div class="day-nav" style="margin-bottom:16px"><a class="btn sm light" href="?date=<%= prevDay %>">← Previous day</a><a class="btn sm light" href="?date=<%= t %>">Today</a><a class="btn sm light" href="?date=<%= nextDay %>">Next day →</a><a class="btn sm light" href="/admin/appointments">Show all</a></div><% } %>
+<form class="filters" method="get">
+  <select name="when"><option value="">Any date</option><% [['upcoming','Upcoming'],['today','Today'],['past','Past']].forEach(([v,l]) => { %><option value="<%= v %>" <%= f.when === v ? 'selected' : '' %>><%= l %></option><% }) %></select>
+  <select name="kind"><option value="">All types</option><% Object.entries(KINDS).forEach(([v,l]) => { %><option value="<%= v %>" <%= f.kind === v ? 'selected' : '' %>><%= l %></option><% }) %></select>
+  <select name="status"><option value="">Any status</option><% STATUSES.forEach(st => { %><option value="<%= st %>" <%= f.status === st ? 'selected' : '' %>><%= st %></option><% }) %></select>
+  <input type="date" name="date" value="<%= f.date %>" title="Show one day">
+  <input type="search" name="q" value="<%= f.q %>" placeholder="Search name, phone, service…">
+  <button class="btn sm">Filter</button><% if (f.when || f.kind || f.status || f.q || f.date) { %><a class="btn sm light" href="/admin/appointments">Clear</a><% } %>
+</form>
+<% if (rows.length) { %>
+<div class="table-wrap"><table>
+  <thead><tr><th>#</th><th>Date &amp; time</th><th>Client</th><th>Type</th><th>For</th><th>Artist</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+  <% rows.forEach(a => { %>
+  <tr class="<%= a.appt_date === t ? 'today' : '' %>">
+    <td><%= a.id %></td>
+    <td><% if (a.appt_date) { %><b><%= fmtDate(a.appt_date) %></b><br><small class="slot-big"><%= fmtTime(a.appt_time) %></small><% } else { %>—<% } %></td>
+    <td><a href="/admin/appointments/<%= a.id %>"><b><%= a.name %></b></a><br><small class="muted"><%= a.phone %></small></td>
+    <td><span class="badge <%= a.kind %>"><%= KINDS[a.kind] %></span><% if (a.source !== 'website') { %><br><small class="muted"><%= a.source %></small><% } %></td>
+    <td><%= whatLabel(a) %><% if (a.people && a.people !== '1') { %><br><small class="muted"><%= a.people %> people</small><% } %><% if (a.location === 'At my home / venue') { %><br><small>🏠 Home / venue</small><% } %></td>
+    <td><%= a.artist_name || (a.artist_pref ? a.artist_pref + ' (asked)' : '—') %></td>
+    <td><span class="badge <%= a.status %>"><%= a.status %></span></td>
+    <td><a class="btn sm light" href="/admin/appointments/<%= a.id %>">Open</a></td>
+  </tr>
+  <% }) %>
+  </tbody></table></div>
+<% } else { %><div class="card muted">No appointments match. <a href="/admin/appointments/new">Add one →</a></div><% } %>
+<%- include('_bottom') %>

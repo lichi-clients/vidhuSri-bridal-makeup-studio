@@ -1,0 +1,39 @@
+<%- include('_top', { pageTitle: (row.id ? 'Edit ' : 'New ') + R.singular }) %>
+<div class="topbar"><h1><%= row.id ? 'Edit' : 'New' %> <%= R.singular.toLowerCase() %></h1><a class="btn light" href="/admin/<%= key %>">← Back to <%= R.title.toLowerCase() %></a></div>
+<form method="post" action="/admin/<%= key %><%= row.id ? '/' + row.id : '' %>" enctype="multipart/form-data" class="form card">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <% R.fields.forEach(f => { const v = row[f.name]; const id = 'f-' + f.name; %>
+    <div class="field">
+    <% if (f.type === 'checkbox') { %>
+      <label class="check"><input type="checkbox" name="<%= f.name %>" value="1" <%= v ? 'checked' : '' %>> <%= f.label %></label>
+    <% } else { %>
+      <label for="<%= id %>"><%= f.label %><%= (R.required || []).includes(f.name) ? ' *' : '' %></label>
+      <% if (f.type === 'textarea') { %><textarea id="<%= id %>" name="<%= f.name %>"><%= v || '' %></textarea>
+      <% } else if (f.type === 'select') { %>
+        <select id="<%= id %>" name="<%= f.name %>"><% if (f.source) { %><option value="">— None —</option><% } %>
+          <% (options[f.name] || []).forEach(o => { %><option value="<%= o.value %>" <%= String(o.value) === String(v) ? 'selected' : '' %>><%= o.label %></option><% }) %></select>
+      <% } else if (f.type === 'file') { %>
+        <div class="filebox">
+          <div class="preview" id="pv-<%= f.name %>"><% if (v) { %><% if (isVideo(v)) { %><video src="<%= v %>" muted controls playsinline preload="metadata"></video><% } else { %><img src="<%= v %>" alt=""><% } %><% } %></div>
+          <div class="inputs">
+            <input type="file" id="<%= id %>" name="<%= f.name %>" accept="<%= f.accept %>" data-preview="pv-<%= f.name %>">
+            <% if (v) { %><small>Current: <%= v %></small><label class="check" style="font-weight:400"><input type="checkbox" name="<%= f.name %>__clear" value="1"> Remove current file</label><% } %>
+          </div>
+        </div>
+      <% } else if (f.type === 'files') { const list = parseList(v); %>
+        <div class="filebox" style="flex-direction:column">
+          <% if (list.length) { %>
+            <div class="album-edit">
+              <% list.forEach(p => { %><label title="Tick to remove"><input type="checkbox" name="<%= f.name %>__remove" value="<%= p %>"><img src="<%= p %>" alt="">remove</label><% }) %>
+            </div>
+          <% } else { %><small>No photos yet.</small><% } %>
+          <div class="inputs" style="width:100%"><input type="file" id="<%= id %>" name="<%= f.name %>" accept="<%= f.accept %>" multiple><small>Add more photos — you can select several at once.</small></div>
+        </div>
+      <% } else { %><input type="<%= f.type === 'number' ? 'number' : f.type === 'date' ? 'date' : 'text' %>" id="<%= id %>" name="<%= f.name %>" value="<%= v ?? '' %>"><% } %>
+    <% } %>
+    <% if (f.help) { %><div class="help"><%= f.help %></div><% } %>
+    </div>
+  <% }) %>
+  <div class="actions"><button class="btn">Save <%= R.singular.toLowerCase() %></button><a class="btn light" href="/admin/<%= key %>">Cancel</a></div>
+</form>
+<%- include('_bottom') %>

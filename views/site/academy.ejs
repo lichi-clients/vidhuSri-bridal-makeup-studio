@@ -1,0 +1,43 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/page-hero', { heading: 'VidhuSri Academy', kicker: 'Learn from 15+ years of experience', lead: 'Learn bridal makeup and hairstyling from Yamuna — small batches, demonstrations, hands-on practice, product knowledge and a certificate of completion.' }) %>
+<section class="section">
+  <div class="container">
+    <div class="why-grid">
+      <div class="reveal"><span class="wi"><%- icon('users') %></span><b>Small batches</b><small>Limited seats so every student gets personal attention.</small></div>
+      <div class="reveal"><span class="wi"><%- icon('sparkle') %></span><b>Hands-on practice</b><small>Practise every lesson on models, with guidance at every step.</small></div>
+      <div class="reveal"><span class="wi"><%- icon('leaf') %></span><b>Product knowledge</b><small>Learn which products to use, why, and how to build your kit.</small></div>
+      <div class="reveal"><span class="wi"><%- icon('award') %></span><b>Certificate</b><small>A certificate of completion to start your career with confidence.</small></div>
+    </div>
+  </div>
+</section>
+<section class="section pt0">
+  <div class="container">
+    <div class="section-head"><div><div class="kicker">Courses</div><h2>Choose your course</h2></div></div>
+    <% if (courses.length) { %><div class="cgrid"><% courses.forEach(c => { %><%- include('../partials/course-card', { c }) %><% }) %></div><% } else { %><p class="empty">New courses are coming soon — ask us on WhatsApp.</p><% } %>
+  </div>
+</section>
+<% if (photos.length) { %>
+<section class="section blush">
+  <div class="container">
+    <div class="section-head"><div><div class="kicker">Our students</div><h2>Proud moments</h2></div><a href="/gallery" class="link">See gallery <%- icon('arrow') %></a></div>
+    <div class="strip"><% photos.forEach(g => { %><a href="<%= g.image %>" data-lightbox="<%= g.image %>" data-group="acad" data-alt="<%= g.caption %>" class="reveal"><img src="<%= g.image %>" alt="<%= g.caption %>" loading="lazy"><span><%= g.caption %></span></a><% }) %></div>
+  </div>
+</section>
+<% } %>
+<% if (reviews.length) { %>
+<section class="section">
+  <div class="container">
+    <div class="section-head"><div><div class="kicker">Student reviews</div><h2>What our students say</h2></div></div>
+    <%- include('../partials/reviews', { list: reviews }) %>
+  </div>
+</section>
+<% } %>
+<section class="cta-band">
+  <div class="container cta-inner">
+    <img src="/img/logo-badge-160.png" alt="" width="90" height="111" class="cta-badge">
+    <div><div class="script-line">Limited seats</div><h2>Reserve your seat in the next batch</h2><p>Tell us which course interests you — we will share the fee, timings and start date.</p></div>
+    <div class="actions"><a href="/book?kind=course#form" class="btn btn-gold"><%- icon('grad') %> Enquire now</a><a href="<%= wa('Hi ' + s.business_name + ', I would like to join the academy. Please share course details.') %>" target="_blank" rel="noopener" class="btn btn-wa"><%- icon('whatsapp') %> WhatsApp</a></div>
+  </div>
+</section>
+<%- include('../partials/footer') %>

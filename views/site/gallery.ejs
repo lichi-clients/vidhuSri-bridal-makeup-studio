@@ -1,0 +1,31 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/page-hero', { heading: 'Gallery', kicker: 'Our work', lead: 'Brides, receptions, half-saree functions and bridal hairstyles — tap a photo to see it large.' }) %>
+<section class="section">
+  <div class="container">
+    <% if (cats.length > 1) { %>
+    <div class="filters" role="toolbar" aria-label="Filter photos">
+      <button class="fchip on" data-filter="">All photos</button>
+      <% cats.forEach(c => { %><button class="fchip" data-filter="<%= c %>"><%= c %></button><% }) %>
+      <% if (reels.length) { %><a class="fchip" href="#videos"><%- icon('play') %> Videos</a><% } %>
+    </div>
+    <% } %>
+    <% if (photos.length) { %>
+    <div class="masonry" data-filter-list>
+      <% photos.forEach(g => { %>
+      <a href="<%= g.image %>" class="reveal" data-cat="<%= g.category %>" data-lightbox="<%= g.image %>" data-group="gal" data-alt="<%= g.caption %>"><img src="<%= g.image %>" alt="<%= g.caption || 'Reshma Makeover photo' %>" loading="lazy"><% if (g.caption) { %><span><%= g.caption %></span><% } %></a>
+      <% }) %>
+    </div>
+    <% } else { %><p class="empty">Photos coming soon.</p><% } %>
+  </div>
+</section>
+<% if (reels.length) { %>
+<section class="section dark" id="videos">
+  <div class="container">
+    <div class="section-head"><div><div class="kicker">Videos</div><h2>Watch us at work</h2></div><% if (s.instagram) { %><a href="<%= s.instagram %>" target="_blank" rel="noopener" class="link light"><%- icon('instagram') %> More on Instagram</a><% } %></div>
+    <%- include('../partials/reels', { list: reels }) %>
+  </div>
+</section>
+<% } %>
+<%- include('../partials/cta') %>
+<%- include('../partials/footer') %>

@@ -1,0 +1,27 @@
+<%- include('_top', { pageTitle: 'Website Content' }) %>
+<div class="topbar"><h1>Website Content</h1><a class="btn light" href="/" target="_blank">View website ↗</a></div>
+<form method="post" action="/admin/settings" enctype="multipart/form-data">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <% groups.forEach(g => { %>
+  <fieldset><legend><%= g.title %></legend><div class="form" style="max-width:none">
+    <% g.fields.forEach(f => { const v = s[f.key] || ''; %>
+      <div class="field">
+        <label for="s-<%= f.key %>"><%= f.label %></label>
+        <% if (f.type === 'textarea') { %><textarea id="s-<%= f.key %>" name="<%= f.key %>"><%= v %></textarea>
+        <% } else if (f.type === 'video' || f.type === 'image') { %>
+          <div class="filebox">
+            <div class="preview" id="pv-<%= f.key %>"><% if (v) { %><% if (f.type === 'video') { %><video src="<%= v %>" muted autoplay loop playsinline></video><% } else { %><img src="<%= v %>" alt=""><% } %><% } %></div>
+            <div class="inputs">
+              <input type="file" id="s-<%= f.key %>" name="<%= f.key %>" accept="<%= f.type %>/*" data-preview="pv-<%= f.key %>">
+              <% if (v) { %><small>Current: <%= v %></small><label class="check" style="font-weight:400"><input type="checkbox" name="<%= f.key %>__clear" value="1"> Remove</label><% } else { %><small>None set.</small><% } %>
+            </div>
+          </div>
+        <% } else { %><input type="text" id="s-<%= f.key %>" name="<%= f.key %>" value="<%= v %>"><% } %>
+        <% if (f.help) { %><div class="help"><%= f.help %></div><% } %>
+      </div>
+    <% }) %>
+  </div></fieldset>
+  <% }) %>
+  <button class="btn">Save website content</button>
+</form>
+<%- include('_bottom') %>

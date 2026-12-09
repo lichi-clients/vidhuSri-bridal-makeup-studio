@@ -1,0 +1,29 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/page-hero', { heading: 'Services & Prices', kicker: s.ladies_note || 'Our menu', lead: 'Bridal, HD and party makeup, bridal hairstyles and flower jada, rental jewellery, mehendi, draping and skin care — tap any service for details, or book straight away.' }) %>
+<section class="section">
+  <div class="container">
+    <nav class="cat-jump" aria-label="Service categories"><% groups.forEach(g => { %><a href="#<%= catId(g.name) %>"><%= g.name %></a><% }) %></nav>
+    <% groups.forEach(g => { %>
+    <div class="menu-group" id="<%= catId(g.name) %>">
+      <h2><span class="mg-icon"><%- icon(g.items[0].icon) %></span><%= g.name %></h2>
+      <div class="menu-list">
+        <% g.items.forEach(sv => { %>
+        <div class="mrow reveal">
+          <div class="mtext">
+            <h3><a href="/services/<%= sv.slug %>"><%= sv.title %></a></h3>
+            <p><%= sv.summary %></p>
+            <% if (sv.duration) { %><small class="muted"><%- icon('clock') %> <%= sv.duration %></small><% } %>
+          </div>
+          <span class="dots" aria-hidden="true"></span>
+          <div class="mprice"><b><%= sv.price || 'Ask for price' %></b><a href="/book?service=<%= sv.slug %>#form" class="btn btn-dark btn-sm">Book</a></div>
+        </div>
+        <% }) %>
+      </div>
+    </div>
+    <% }) %>
+    <p class="note">Prices may vary with hair length, products chosen and the look you want. For bridal and event bookings we share a clear quote first — just ask on WhatsApp.</p>
+  </div>
+</section>
+<%- include('../partials/cta') %>
+<%- include('../partials/footer') %>

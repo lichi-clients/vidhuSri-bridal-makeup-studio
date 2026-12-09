@@ -1,0 +1,29 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/page-hero', { heading: svc.title, crumbs: [['Services', '/services']], kicker: svc.category, lead: svc.summary }) %>
+<section class="section">
+  <div class="container detail-grid">
+    <div class="reveal">
+      <% if (svc.image) { %><figure class="detail-photo"><img src="<%= svc.image %>" alt="<%= svc.title %>"></figure><% } %>
+      <div class="prose"><% lines(svc.description).forEach(p => { %><p><%= p %></p><% }) %></div>
+      <% if (lines(svc.points).length) { %><h3>What is included</h3><ul class="ticks"><% lines(svc.points).forEach(x => { %><li><%- icon('check') %> <%= x %></li><% }) %></ul><% } %>
+    </div>
+    <aside class="side-card">
+      <span class="side-icon"><%- icon(svc.icon) %></span>
+      <small>Price</small><b class="big"><%= svc.price || 'Ask for price' %></b>
+      <% if (svc.duration) { %><small>Time taken</small><b><%= svc.duration %></b><% } %>
+      <a href="/book?service=<%= svc.slug %>#form" class="btn btn-gold block"><%- icon('calendar') %> Book this service</a>
+      <a href="<%= wa('Hi ' + s.business_name + ', I would like to know more about ' + svc.title + '.') %>" target="_blank" rel="noopener" class="btn btn-wa block"><%- icon('whatsapp') %> Ask on WhatsApp</a>
+      <ul class="mini"><li><%- icon('crown') %> <%= s.ladies_note || 'Bridal makeup studio' %></li><li><%- icon('shield') %> Quality products</li><li><%- icon('heart') %> Personal attention</li></ul>
+    </aside>
+  </div>
+</section>
+<% if (related.length) { %>
+<section class="section blush">
+  <div class="container">
+    <div class="section-head"><div><div class="kicker">You may also like</div><h2>More services</h2></div><a href="/services" class="link">Full price list <%- icon('arrow') %></a></div>
+    <div class="sgrid three"><% related.forEach(sv => { %><%- include('../partials/service-card', { sv }) %><% }) %></div>
+  </div>
+</section>
+<% } %>
+<%- include('../partials/footer') %>

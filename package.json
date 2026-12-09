@@ -1,0 +1,23 @@
+{
+  "name": "vidhusri-bridal-makeup-studio",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "description": "VidhuSri Bridal Makeup Studio, Vijayawada — website + admin panel",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^12.11.1",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "multer": "^2.5.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

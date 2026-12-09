@@ -1,0 +1,9 @@
+<div class="revs">
+  <% list.forEach(r => { %>
+  <figure class="rev reveal">
+    <div class="stars" aria-label="<%= r.rating %> out of 5 stars"><% for (let i = 1; i <= 5; i++) { %><span class="<%= i <= r.rating ? '' : 'off' %>">★</span><% } %></div>
+    <blockquote>“<%= r.text %>”</blockquote>
+    <figcaption><span class="av"><%= initial(r.name) %></span><span><b><%= r.name %></b><small>Google review<%= r.tag ? ' · ' + r.tag : '' %></small></span></figcaption>
+  </figure>
+  <% }) %>
+</div>

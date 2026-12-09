@@ -1,0 +1,30 @@
+<div class="topline">
+  <div class="container topline-in">
+    <span><%- icon('crown') %> <%= s.ladies_note || s.slogan %></span>
+    <% if (s.announcement) { %><span class="ann"><%= s.announcement %> <a href="<%= wa('Hi ' + s.business_name + ', I would like to know about the new batch.') %>" target="_blank" rel="noopener">WhatsApp →</a></span><% } %>
+    <a href="tel:<%= tel(s.phone) %>" class="tl-phone"><%- icon('phone') %> <%= s.phone %></a>
+  </div>
+</div>
+<header class="site-header">
+  <div class="container nav">
+    <%- include('brand') %>
+    <ul class="menu" id="menu">
+      <li><a href="/" class="<%= path === '/' ? 'active' : '' %>">Home</a></li>
+      <li class="has-drop"><a href="/services" class="<%= path.startsWith('/services') ? 'active' : '' %>">Services</a>
+        <ul class="drop"><% navCats.forEach(c => { %><li><a href="/services#<%= catId(c) %>"><%= c %></a></li><% }) %><li><a href="/services" class="all">Full price list →</a></li></ul></li>
+      <li class="has-drop"><a href="/academy" class="<%= path.startsWith('/academy') ? 'active' : '' %>">Academy</a>
+        <ul class="drop"><% navCourses.forEach(n => { %><li><a href="/academy/<%= n.slug %>"><%= n.title %></a></li><% }) %><li><a href="/academy" class="all">All courses →</a></li></ul></li>
+      <% if (hasOffers) { %><li><a href="/offers" class="<%= path === '/offers' ? 'active' : '' %>">Offers</a></li><% } %>
+      <li><a href="/gallery" class="<%= path === '/gallery' ? 'active' : '' %>">Gallery</a></li>
+      <li><a href="/about" class="<%= path === '/about' ? 'active' : '' %>">About</a></li>
+      <li><a href="/contact?kind=enquiry#form" class="<%= path === '/contact' ? 'active' : '' %>">Contact</a></li>
+      <li class="menu-extra"><a href="tel:<%= tel(s.phone) %>"><%- icon('phone') %> <%= s.phone %></a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="<%= wa('Hi ' + s.business_name + '!') %>" target="_blank" rel="noopener" class="icon-btn wa-btn" aria-label="WhatsApp us"><%- icon('whatsapp') %></a>
+      <a href="/book#form" class="btn btn-gold">Book appointment</a>
+      <button class="burger" aria-label="Open menu" aria-controls="menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">

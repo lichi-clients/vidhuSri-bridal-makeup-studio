@@ -1,0 +1,41 @@
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-about">
+        <%- include('brand') %>
+        <p class="script-line"><%= s.slogan %></p>
+        <p>Bridal makeup and hairstyling studio in Bhavanipuram, Vijayawada — bridal, HD, reception and party makeup, flower jada, mehendi, saree draping and rental bridal jewellery. 15+ years in beauty &amp; makeup.</p>
+        <div class="socials">
+          <% if (s.instagram) { %><a href="<%= s.instagram %>" target="_blank" rel="noopener" aria-label="Instagram"><%- icon('instagram') %></a><% } %>
+          <% if (s.facebook) { %><a href="<%= s.facebook %>" target="_blank" rel="noopener" aria-label="Facebook"><%- icon('facebook') %></a><% } %>
+          <% if (s.youtube) { %><a href="<%= s.youtube %>" target="_blank" rel="noopener" aria-label="YouTube"><%- icon('youtube') %></a><% } %>
+          <a href="<%= mapsUrl %>" target="_blank" rel="noopener" aria-label="Google Maps"><%- icon('pin') %></a>
+          <a href="<%= wa('Hi ' + s.business_name + '!') %>" target="_blank" rel="noopener" aria-label="WhatsApp"><%- icon('whatsapp') %></a>
+        </div>
+      </div>
+      <div><h4>Services</h4><ul><% navCats.forEach(c => { %><li><a href="/services#<%= catId(c) %>"><%= c %></a></li><% }) %></ul></div>
+      <div><h4>Academy</h4><ul><% navCourses.forEach(n => { %><li><a href="/academy/<%= n.slug %>"><%= n.title %></a></li><% }) %><li><a href="/book?kind=course#form">Enquire about a batch</a></li></ul></div>
+      <div><h4>Visit us</h4>
+        <ul class="contact-list">
+          <li><%- icon('pin') %><a href="<%= mapsUrl %>" target="_blank" rel="noopener"><%= s.address %></a></li>
+          <% if (s.phone) { %><li><%- icon('phone') %><a href="tel:<%= tel(s.phone) %>"><%= s.phone %></a></li><% } %>
+          <% if (s.phone2) { %><li><%- icon('phone') %><a href="tel:<%= tel(s.phone2) %>"><%= s.phone2 %></a></li><% } %>
+          <% if (s.email) { %><li><%- icon('mail') %><a href="mailto:<%= s.email %>"><%= s.email %></a></li><% } %>
+          <% lines(s.hours).forEach(h => { %><li><%- icon('clock') %><span><%= h %></span></li><% }) %>
+          <% if (s.ladies_note) { %><li><%- icon('crown') %><span><%= s.ladies_note %></span></li><% } %>
+        </ul></div>
+    </div>
+    <div class="foot-links"><a href="/services">Services &amp; Prices</a><a href="/academy">Academy</a><% if (hasOffers) { %><a href="/offers">Offers</a><% } %><a href="/gallery">Gallery</a><a href="/about">About Us</a><a href="/book#form">Book Appointment</a></div>
+    <div class="foot-bottom"><span>© <%= year %> <%= s.business_name %>, Vijayawada.</span><span>Website by Lichi Digital</span></div>
+  </div>
+</footer>
+<nav class="mobile-bar" aria-label="Quick contact">
+  <a href="tel:<%= tel(s.phone) %>"><%- icon('phone') %> Call</a>
+  <a href="<%= wa('Hi ' + s.business_name + ', I would like to book an appointment.') %>" target="_blank" rel="noopener" class="wa"><%- icon('whatsapp') %> WhatsApp</a>
+  <a href="/book#form" class="bk"><%- icon('calendar') %> Book</a>
+</nav>
+<a class="wa-float" href="<%= wa('Hi ' + s.business_name + ', I would like to book an appointment.') %>" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><%- icon('whatsapp') %></a>
+<script src="/js/site.js" defer></script>
+</body>
+</html>

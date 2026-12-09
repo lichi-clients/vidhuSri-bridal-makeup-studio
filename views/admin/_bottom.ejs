@@ -1,0 +1,10 @@
+</main></div>
+<script>
+document.addEventListener('submit', e => { const m = e.target.dataset.confirm; if (m && !confirm(m)) e.preventDefault(); });
+document.querySelectorAll('input[type=file][data-preview]').forEach(inp => inp.addEventListener('change', () => {
+  const f = inp.files[0]; const box = document.getElementById(inp.dataset.preview); if (!f || !box) return;
+  const url = URL.createObjectURL(f);
+  box.innerHTML = f.type.startsWith('video') ? `<video src="${url}" muted autoplay loop playsinline></video>` : `<img src="${url}" alt="">`;
+}));
+</script>
+</body></html>

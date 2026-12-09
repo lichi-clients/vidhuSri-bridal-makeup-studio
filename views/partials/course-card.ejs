@@ -1,0 +1,13 @@
+<article class="ccard reveal">
+  <a href="/academy/<%= c.slug %>" class="cimg<%= c.image ? '' : ' noimg' %>"><% if (c.image) { %><img src="<%= c.image %>" alt="<%= c.title %>" loading="lazy"><% } else { %><span class="si-big"><%- icon('grad') %></span><% } %><% if (c.badge) { %><span class="cbadge"><%= c.badge %></span><% } %></a>
+  <div class="cbody">
+    <h3><a href="/academy/<%= c.slug %>"><%= c.title %></a></h3>
+    <p><%= c.summary %></p>
+    <ul class="cmeta">
+      <% if (c.duration) { %><li><%- icon('clock') %> <%= c.duration %></li><% } %>
+      <li><%- icon('award') %> Certificate</li>
+      <li><%- icon('users') %> Hands-on practice</li>
+    </ul>
+    <div class="cfoot"><span class="price"><%= c.fee || 'Ask for fee' %></span><a href="/academy/<%= c.slug %>" class="btn btn-dark btn-sm">View course</a></div>
+  </div>
+</article>

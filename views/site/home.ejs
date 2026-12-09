@@ -1,0 +1,168 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <div class="eyebrow"><%- icon('pin') %> Bhavanipuram, Vijayawada<span class="eb-x"><span class="dot"></span>Bridal makeup studio</span></div>
+      <% const ht = s.hero_title.split('.').filter(x => x.trim()); %>
+      <h1><% if (ht.length > 1) { %><%= ht[0].trim() %>.<span class="script"><%= ht.slice(1).join('.').trim() %>.</span><% } else { %><%= s.hero_title %><% } %></h1>
+      <p class="lead"><%= s.hero_subtitle %></p>
+      <div class="actions">
+        <a href="/book#form" class="btn btn-dark"><%- icon('calendar') %> Book your look</a>
+        <a href="<%= wa('Hi ' + s.business_name + '! I would like to enquire about bridal makeup.') %>" target="_blank" rel="noopener" class="btn btn-line"><%- icon('whatsapp') %> WhatsApp us</a>
+      </div>
+      <ul class="hero-facts">
+        <% if (s.google_rating) { %><li><a href="<%= mapsUrl %>" target="_blank" rel="noopener"><b><%= s.google_rating %> <span class="stars">★</span></b><small><%= s.google_reviews ? s.google_reviews + ' Google reviews' : 'Google rating' %></small></a></li><% } %>
+        <li><b>15+</b><small>years in beauty &amp; makeup</small></li>
+        <li><b><%- icon('gift') %></b><small>Rental bridal jewellery</small></li>
+      </ul>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="medal"><% if (s.hero_image) { %><img src="<%= s.hero_image %>" alt=""><% } %></div>
+      <figure class="tile t1"><% if (s.hero_image2) { %><img src="<%= s.hero_image2 %>" alt=""><% } %></figure>
+      <figure class="tile t2"><% if (s.hero_image3) { %><img src="<%= s.hero_image3 %>" alt=""><% } %></figure>
+      <img class="hero-badge" src="/img/logo-badge-160.png" alt="" width="112" height="112">
+    </div>
+  </div>
+</section>
+
+<section class="quick-wrap">
+  <div class="container">
+    <form class="quick" method="get" action="/book">
+      <div class="q-head"><h2>Book in a minute</h2><p>Pick a service and a day — choose your time on the next step.</p></div>
+      <div class="q-fields">
+        <div><label for="q-svc">Service</label>
+          <select id="q-svc" name="service"><% groups.forEach(g => { %><optgroup label="<%= g.name %>"><% g.items.forEach(x => { %><option value="<%= x.slug %>"><%= x.title %></option><% }) %></optgroup><% }) %></select></div>
+        <div><label for="q-date">Date</label><input id="q-date" name="date" type="date" min="<%= today %>" value="<%= today %>"></div>
+        <div class="go"><button class="btn btn-gold block" type="submit">See free times <%- icon('arrow') %></button></div>
+      </div>
+      <input type="hidden" name="kind" value="appointment">
+    </form>
+  </div>
+</section>
+
+<section class="section cats-band">
+  <div class="container">
+    <div class="section-head center reveal"><div><div class="kicker">Our services</div><h2>Your complete look, <em>in one place</em></h2></div></div>
+    <div class="cat-row">
+      <% groups.forEach(g => { %><a class="cat-pill reveal" href="/services#<%= catId(g.name) %>"><span class="ci"><%- icon(g.items[0].icon) %></span><b><%= g.name %></b><small><%= g.items.length %> service<%= g.items.length === 1 ? '' : 's' %></small></a><% }) %>
+    </div>
+  </div>
+</section>
+
+<% if (featured.length) { %>
+<section class="section pt0">
+  <div class="container">
+    <div class="section-head reveal">
+      <div><div class="kicker">Client favourites</div><h2>Most-booked services</h2></div>
+      <a href="/services" class="link">Full price list <%- icon('arrow') %></a>
+    </div>
+    <div class="sgrid"><% featured.forEach(sv => { %><%- include('../partials/service-card', { sv }) %><% }) %></div>
+  </div>
+</section>
+<% } %>
+
+<% const artist = team[0]; if (artist) { %>
+<section class="section dark meet">
+  <div class="container meet-grid">
+    <div class="meet-photo reveal"><% if (artist.photo) { %><img src="<%= artist.photo %>" alt="<%= artist.name %>" loading="lazy"><% } %><span class="frame"></span></div>
+    <div class="reveal">
+      <div class="kicker">Meet the artist</div>
+      <h2><%= artist.name %></h2>
+      <p class="role"><%= artist.role %></p>
+      <p><%= lines(s.about_text)[0] %></p>
+      <ul class="ticks">
+        <% lines(artist.specialties).forEach(x => { %><li><%- icon('check') %> <%= x %></li><% }) %>
+        <li><%- icon('check') %> Quality products, honest prices</li>
+        <li><%- icon('check') %> At the studio or at your venue</li>
+      </ul>
+      <div class="actions"><a href="/about" class="btn btn-gold-line">Our story</a><a href="/book#form" class="btn btn-text-light">Book with Yamuna <%- icon('arrow') %></a></div>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<% if (offers.length) { %>
+<section class="section blush">
+  <div class="container">
+    <div class="section-head reveal"><div><div class="kicker">Offers &amp; packages</div><h2>Special prices this season</h2></div><a href="/offers" class="link">All offers <%- icon('arrow') %></a></div>
+    <div class="ogrid"><% offers.forEach(o => { %><%- include('../partials/offer-card', { o }) %><% }) %></div>
+  </div>
+</section>
+<% } %>
+
+<% if (courses.length) { %>
+<section class="section academy-band">
+  <div class="container">
+    <div class="section-head reveal">
+      <div><div class="kicker">VidhuSri Academy</div><h2>Learn a skill. <em>Build a career.</em></h2></div>
+      <p>Learn bridal makeup and hairstyling from an artist with 15+ years of experience — demonstrations, hands-on practice and a certificate when you complete the course.</p>
+    </div>
+    <div class="cgrid"><% courses.forEach(c => { %><%- include('../partials/course-card', { c }) %><% }) %></div>
+    <div class="actions center" style="margin-top:30px"><a href="/academy" class="btn btn-dark">About the academy</a><a href="/book?kind=course#form" class="btn btn-line">Enquire about the next batch</a></div>
+  </div>
+</section>
+<% } %>
+
+<% if (reels.length) { %>
+<section class="section dark" id="videos">
+  <div class="container">
+    <div class="section-head reveal"><div><div class="kicker">Watch</div><h2>Behind the looks</h2></div><% if (s.instagram) { %><a href="<%= s.instagram %>" target="_blank" rel="noopener" class="link light"><%- icon('instagram') %> Follow on Instagram</a><% } %></div>
+    <%- include('../partials/reels', { list: reels }) %>
+  </div>
+</section>
+<% } %>
+
+<% if (gallery.length) { %>
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal"><div><div class="kicker">Gallery</div><h2>Our brides &amp; happy clients</h2></div><a href="/gallery" class="link">Open gallery <%- icon('arrow') %></a></div>
+    <div class="mosaic">
+      <% gallery.forEach((g, i) => { %>
+      <a href="<%= g.image %>" class="m<%= i + 1 %> reveal" data-lightbox="<%= g.image %>" data-group="home" data-alt="<%= g.caption %>"><img src="<%= g.image %>" alt="<%= g.caption || 'VidhuSri bridal look' %>" loading="lazy"><% if (g.caption) { %><span><%= g.caption %></span><% } %></a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<% if (reviews.length) { %>
+<section class="section blush" id="reviews">
+  <div class="container">
+    <div class="section-head reveal">
+      <div><div class="kicker">Reviews</div><h2>Loved by our brides</h2></div>
+      <% if (s.google_rating) { %><a class="gscore" href="<%= mapsUrl %>" target="_blank" rel="noopener"><b><%= s.google_rating %></b><span class="stars">★★★★★</span><small><%= s.google_reviews ? s.google_reviews + ' Google reviews' : 'Google rating' %></small></a><% } %>
+    </div>
+    <%- include('../partials/reviews', { list: reviews.slice(0, 6) }) %>
+  </div>
+</section>
+<% } %>
+
+<section class="section visit">
+  <div class="container visit-grid">
+    <div class="reveal">
+      <div class="kicker">Visit us</div>
+      <h2>Visit the studio</h2>
+      <ul class="contact-list big">
+        <li><%- icon('pin') %><span><%= s.address %></span></li>
+        <li><%- icon('phone') %><a href="tel:<%= tel(s.phone) %>"><%= s.phone %></a></li>
+        <% lines(s.hours).forEach(h => { %><li><%- icon('clock') %><span><%= h %></span></li><% }) %>
+        <% if (s.ladies_note) { %><li><%- icon('crown') %><span><%= s.ladies_note %></span></li><% } %>
+      </ul>
+      <div class="actions"><a href="<%= mapsUrl %>" target="_blank" rel="noopener" class="btn btn-dark"><%- icon('pin') %> Get directions</a><a href="<%= wa('Hi ' + s.business_name + '!') %>" target="_blank" rel="noopener" class="btn btn-wa"><%- icon('whatsapp') %> WhatsApp</a></div>
+    </div>
+    <div class="map-card reveal"><iframe class="map" title="Map to <%= s.business_name %>" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=<%= encodeURIComponent(s.map_embed || s.address) %>&z=16&output=embed"></iframe></div>
+  </div>
+</section>
+
+<%- include('../partials/cta') %>
+
+<script type="application/ld+json"><%- JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'BeautySalon', name: s.business_name, description: s.hero_subtitle, slogan: s.slogan,
+  address: { '@type': 'PostalAddress', streetAddress: s.address, addressLocality: 'Vijayawada', addressRegion: 'Andhra Pradesh', postalCode: '520012', addressCountry: 'IN' },
+  telephone: s.phone, image: s.hero_image, logo: '/img/favicon.png', hasMap: s.map_link, areaServed: 'Vijayawada',
+  ...(s.google_rating ? { aggregateRating: { '@type': 'AggregateRating', ratingValue: s.google_rating, reviewCount: s.google_reviews || undefined } } : {}),
+  sameAs: [s.instagram, s.facebook, s.youtube].filter(Boolean),
+}).replace(/</g, '\\u003c') %></script>
+<%- include('../partials/footer') %>

@@ -1,0 +1,11 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/page-hero', { heading: 'Offers & Packages', kicker: 'Special prices', lead: 'Bridal packages, festival offers and combos — book an offer online or ask us on WhatsApp.' }) %>
+<section class="section">
+  <div class="container">
+    <% if (offers.length) { %><div class="ogrid"><% offers.forEach(o => { %><%- include('../partials/offer-card', { o }) %><% }) %></div>
+    <% } else { %><div class="empty"><p>No offers running right now — follow us on Instagram or ask on WhatsApp for current prices.</p><a href="<%= wa('Hi ' + s.business_name + ', do you have any offers right now?') %>" class="btn btn-wa" target="_blank" rel="noopener"><%- icon('whatsapp') %> Ask about offers</a></div><% } %>
+  </div>
+</section>
+<%- include('../partials/cta') %>
+<%- include('../partials/footer') %>

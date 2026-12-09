@@ -1,0 +1,44 @@
+<%- include('_top', { pageTitle: 'Booking #' + a.id }) %>
+<div class="topbar"><h1><%= KINDS[a.kind] %> #<%= a.id %> <span class="badge lg <%= a.status %>"><%= a.status %></span></h1>
+  <div class="actions"><a class="btn light" href="/admin/appointments/<%= a.id %>/edit">✏️ Edit details</a><a class="btn light" href="/admin/appointments">← All bookings</a></div></div>
+<% if (clash) { %><div class="warn">⚠️ <%= clash %> other active booking<%= clash > 1 ? 's' : '' %> at the same date and time. Check you have enough artists.</div><% } %>
+<% if (a.kind === 'appointment' && a.appt_date && a.appt_date < today && ['new','contacted','confirmed'].includes(a.status)) { %><div class="warn">This appointment date has passed. Mark it <b>completed</b> or <b>cancelled</b>.</div><% } %>
+<div class="grid2">
+  <div class="card">
+    <h2>Client &amp; request</h2>
+    <dl class="kv">
+      <dt>Name</dt><dd><b><%= a.name %></b></dd>
+      <dt>Phone</dt><dd><a href="tel:<%= tel(a.phone) %>"><%= a.phone %></a></dd>
+      <% if (a.email) { %><dt>Email</dt><dd><a href="mailto:<%= a.email %>"><%= a.email %></a></dd><% } %>
+      <% if (a.kind === 'course') { %><dt>Course</dt><dd><%= a.course %></dd><% } else if (a.service) { %><dt>Service</dt><dd><%= a.service %></dd><% } %>
+      <% if (a.appt_date) { %><dt><%= a.kind === 'course' ? 'Batch start' : 'Date' %></dt><dd><b><%= fmtDate(a.appt_date) %></b> <%= a.appt_time ? 'at ' + fmtTime(a.appt_time) : '' %> <a href="/admin/appointments?date=<%= a.appt_date %>">(day diary)</a></dd><% } %>
+      <% if (a.people) { %><dt>People</dt><dd><%= a.people %></dd><% } %>
+      <% if (a.location) { %><dt>Where</dt><dd><%= a.location %><%= a.address ? ' — ' + a.address : '' %></dd><% } %>
+      <% if (a.artist_pref) { %><dt>Asked for</dt><dd><%= a.artist_pref %></dd><% } %>
+      <% if (a.message) { %><dt>Message</dt><dd><%= a.message %></dd><% } %>
+      <dt>Received</dt><dd><%= ist(a.created_at) %> · <%= a.source %></dd>
+      <% if (a.updated_at) { %><dt>Last updated</dt><dd><%= ist(a.updated_at) %></dd><% } %>
+    </dl>
+    <h3 class="sub">WhatsApp the client</h3>
+    <div class="actions">
+      <a class="btn wa" href="<%= wa.reply %>" target="_blank" rel="noopener">💬 Reply</a>
+      <% if (a.kind === 'course') { %><a class="btn wa-light" href="<%= wa.course %>" target="_blank" rel="noopener">🎓 Send course details</a>
+      <% } else if (a.kind === 'appointment') { %><a class="btn wa-light" href="<%= wa.confirm %>" target="_blank" rel="noopener">✅ Send confirmation</a><a class="btn wa-light" href="<%= wa.reminder %>" target="_blank" rel="noopener">⏰ Send reminder</a><% } %>
+    </div>
+    <p class="help">Opens WhatsApp with a ready-made message — check it, then press send. Save the price, advance and artist first so they appear in the message.</p>
+  </div>
+  <form class="card form" method="post" action="/admin/appointments/<%= a.id %>" style="max-width:none">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <h2>Update</h2>
+    <div class="field"><label>Status</label><div class="status-pick"><% STATUSES.forEach(st => { %><label><input type="radio" name="status" value="<%= st %>" <%= a.status === st ? 'checked' : '' %>><span><%= st %></span></label><% }) %></div></div>
+    <div class="two">
+      <div class="field"><label for="pq"><%= a.kind === 'course' ? 'Course fee' : 'Price quoted' %></label><input type="text" id="pq" name="price_quoted" value="<%= a.price_quoted %>" placeholder="e.g. ₹15,000"></div>
+      <div class="field"><label for="ad">Advance received</label><input type="text" id="ad" name="advance" value="<%= a.advance %>" placeholder="e.g. ₹3,000 (GPay)"></div>
+    </div>
+    <div class="field"><label for="ar">Assigned artist</label><select id="ar" name="artist_id"><option value="">— Not assigned —</option><% team.forEach(m => { %><option value="<%= m.id %>" <%= a.artist_id === m.id ? 'selected' : '' %>><%= m.name %></option><% }) %></select></div>
+    <div class="field"><label for="nt">Private notes</label><textarea id="nt" name="notes" placeholder="Skin type, look references, products, payment notes…"><%= a.notes %></textarea><div class="help">Only you can see these notes.</div></div>
+    <div class="actions"><button class="btn">Save</button></div>
+  </form>
+</div>
+<form method="post" action="/admin/appointments/<%= a.id %>/delete" data-confirm="Delete booking #<%= a.id %>? This cannot be undone." style="margin-top:24px"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn sm danger">Delete this booking</button></form>
+<%- include('_bottom') %>

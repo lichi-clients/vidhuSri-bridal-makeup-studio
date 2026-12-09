@@ -1,0 +1,35 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/page-hero', { heading: c.title, crumbs: [['Academy', '/academy']], kicker: c.badge || 'Academy course', lead: c.summary }) %>
+<section class="section">
+  <div class="container detail-grid">
+    <div>
+      <div class="facts">
+        <div><%- icon('clock') %><small>Duration</small><b><%= c.duration || 'Ask us' %></b></div>
+        <div><%- icon('calendar') %><small>Batch timings</small><b><%= c.schedule || 'Morning & afternoon batches' %></b></div>
+        <div><%- icon('award') %><small>Certificate</small><b>On completion</b></div>
+        <div><%- icon('users') %><small>Best for</small><b><%= c.best_for || 'Everyone' %></b></div>
+      </div>
+      <% if (c.image) { %><figure class="detail-photo"><img src="<%= c.image %>" alt="<%= c.title %>"></figure><% } %>
+      <div class="prose"><% lines(c.description).forEach(p => { %><p><%= p %></p><% }) %></div>
+      <% if (lines(c.syllabus).length) { %><h3>What you will learn</h3><ul class="ticks two-col"><% lines(c.syllabus).forEach(x => { %><li><%- icon('check') %> <%= x %></li><% }) %></ul><% } %>
+      <% if (lines(c.plan).length) { %><h3>How the course runs</h3>
+        <ol class="timeline"><% lines(c.plan).forEach(l => { const st = step(l); %><li><% if (st.when) { %><span class="when"><%= st.when %></span><% } %><span><%= st.what %></span></li><% }) %></ol><% } %>
+      <% if (c.certificate) { %><div class="note"><%- icon('award') %> <%= c.certificate %></div><% } %>
+    </div>
+    <aside class="side-card" id="enquire">
+      <span class="side-icon"><%- icon('grad') %></span>
+      <small>Course fee</small><b class="big"><%= c.fee || 'Ask for fee' %></b>
+      <a href="/book?course=<%= c.slug %>#form" class="btn btn-gold block"><%- icon('grad') %> Enquire / reserve a seat</a>
+      <a href="<%= wa('Hi ' + s.business_name + ', I am interested in the ' + c.title + '. Please share the fee and next batch date.') %>" target="_blank" rel="noopener" class="btn btn-wa block"><%- icon('whatsapp') %> Ask on WhatsApp</a>
+      <ul class="mini"><li><%- icon('users') %> Small batches</li><li><%- icon('sparkle') %> Practice on real clients</li><li><%- icon('award') %> Certificate</li></ul>
+    </aside>
+  </div>
+</section>
+<% if (more.length) { %>
+<section class="section blush"><div class="container">
+  <div class="section-head"><div><div class="kicker">More courses</div><h2>You may also like</h2></div><a href="/academy" class="link">All courses <%- icon('arrow') %></a></div>
+  <div class="cgrid"><% more.forEach(x => { %><%- include('../partials/course-card', { c: x }) %><% }) %></div>
+</div></section>
+<% } %>
+<%- include('../partials/footer') %>

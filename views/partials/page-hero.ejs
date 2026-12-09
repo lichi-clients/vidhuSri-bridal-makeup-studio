@@ -1,0 +1,8 @@
+<section class="page-hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><% (typeof crumbs !== 'undefined' ? crumbs : []).forEach(([l, u]) => { %> <span>/</span> <a href="<%= u %>"><%= l %></a><% }) %> <span>/</span> <b><%= heading %></b></nav>
+    <% if (typeof kicker !== 'undefined' && kicker) { %><div class="kicker"><%= kicker %></div><% } %>
+    <h1><%= heading %></h1>
+    <% if (typeof lead !== 'undefined' && lead) { %><p><%= lead %></p><% } %>
+  </div>
+</section>

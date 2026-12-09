@@ -1,0 +1,11 @@
+<div class="reels">
+  <% list.forEach(r => { %>
+  <figure class="reel reveal">
+    <button class="reel-btn" data-video="<%= r.video %>" aria-label="Play video: <%= r.title %>">
+      <% if (r.poster) { %><img src="<%= r.poster %>" alt="" loading="lazy"><% } else { %><video src="<%= r.video %>#t=1" muted preload="metadata" playsinline></video><% } %>
+      <span class="play"><%- icon('play') %></span>
+    </button>
+    <% if (r.title) { %><figcaption><%= r.title %></figcaption><% } %>
+  </figure>
+  <% }) %>
+</div>

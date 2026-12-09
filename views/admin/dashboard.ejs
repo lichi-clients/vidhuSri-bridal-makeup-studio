@@ -1,0 +1,35 @@
+<%- include('_top', { pageTitle: 'Dashboard' }) %>
+<div class="topbar"><h1>Dashboard</h1><div class="actions"><a class="btn gold" href="/admin/appointments/new">+ Add booking</a><a class="btn light" href="/admin/appointments?date=<%= t %>">Today's diary</a></div></div>
+<div class="stats">
+  <a class="stat hl" href="/admin/appointments?date=<%= t %>"><b><%= stats.today %></b><span>Appointments today</span></a>
+  <a class="stat <%= stats.newReq ? 'alert' : '' %>" href="/admin/appointments?status=new"><b><%= stats.newReq %></b><span>New requests to answer</span></a>
+  <a class="stat" href="/admin/appointments?when=upcoming"><b><%= stats.tomorrow %></b><span>Tomorrow</span></a>
+  <a class="stat" href="/admin/appointments?kind=course"><b><%= stats.academy %></b><span>Open academy enquiries</span></a>
+  <div class="stat"><b><%= stats.month %></b><span>Requests this month</span></div>
+</div>
+<div class="pipeline">
+  <% STATUSES.forEach(st => { %><a class="p-<%= st %>" href="/admin/appointments?status=<%= st %>"><b><%= pipeline[st] %></b><span><%= st %></span></a><% }) %>
+</div>
+<div class="grid-dash">
+  <div class="card">
+    <h2>Today · <%= fmtDate(t) %> <a class="btn sm light" href="/admin/appointments/new?date=<%= t %>">+ Add</a></h2>
+    <% if (todayList.length) { %><ul class="list-plain"><% todayList.forEach(a => { %>
+      <li><span class="when"><%= fmtTime(a.appt_time) %></span><span class="who"><a href="/admin/appointments/<%= a.id %>"><b><%= a.name %></b></a><small><%= a.service %><%= a.artist_name ? ' · ' + a.artist_name : '' %><%= a.location === 'At my home / venue' ? ' · 🏠 home/venue' : '' %></small></span><span class="badge <%= a.status %>"><%= a.status %></span></li>
+    <% }) %></ul><% } else { %><p class="muted">No appointments today.</p><% } %>
+  </div>
+  <div class="card">
+    <h2>Coming up <a class="btn sm light" href="/admin/appointments?when=upcoming">All</a></h2>
+    <% if (upcoming.length) { %><ul class="list-plain"><% upcoming.forEach(a => { %>
+      <li><span class="when"><%= fmtDate(a.appt_date).replace(/ \d{4}$/, '') %><br><small class="muted"><%= fmtTime(a.appt_time) %></small></span><span class="who"><a href="/admin/appointments/<%= a.id %>"><b><%= a.name %></b></a><small><%= a.service %></small></span><span class="badge <%= a.status %>"><%= a.status %></span></li>
+    <% }) %></ul><% } else { %><p class="muted">Nothing booked yet.</p><% } %>
+  </div>
+</div>
+<div class="card">
+  <h2>Latest requests <a class="btn sm light" href="/admin/appointments">See all</a></h2>
+  <% if (recent.length) { %><div class="table-wrap" style="border:0"><table>
+    <thead><tr><th>#</th><th>Received</th><th>Name</th><th>Type</th><th>For</th><th>Date</th><th>Status</th></tr></thead><tbody>
+    <% recent.forEach(a => { %><tr><td><%= a.id %></td><td><small><%= ist(a.created_at) %></small></td><td><a href="/admin/appointments/<%= a.id %>"><b><%= a.name %></b></a><br><small class="muted"><%= a.phone %></small></td>
+      <td><span class="badge <%= a.kind %>"><%= KINDS[a.kind] %></span></td><td><%= whatLabel(a) %></td><td><%= a.appt_date ? fmtDate(a.appt_date) : '—' %><br><small class="muted"><%= fmtTime(a.appt_time) %></small></td><td><span class="badge <%= a.status %>"><%= a.status %></span></td></tr><% }) %>
+  </tbody></table></div><% } else { %><p class="muted">No requests yet. They will appear here when someone books on the website.</p><% } %>
+</div>
+<%- include('_bottom') %>

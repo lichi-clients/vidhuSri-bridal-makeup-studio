@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title><%= pageTitle %> · VidhuSri Admin</title>
+<link rel="icon" href="/img/favicon-32.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/admin.css">
+</head><body>
+<div class="mob-top"><b>VidhuSri</b><button onclick="document.querySelector('.side').classList.toggle('open')">☰ Menu</button></div>
+<div class="layout">
+<aside class="side">
+  <a href="/admin" class="brand"><img src="/img/logo-badge-160.png" alt=""><b>VidhuSri</b><small>Admin panel</small></a>
+  <% const on = (p) => path === p || path.startsWith(p + '/') ? 'active' : ''; %>
+  <nav>
+    <a href="/admin" class="<%= path === '/' ? 'active' : '' %>">📊 Dashboard</a>
+    <a href="/admin/appointments" class="<%= on('/appointments') %>">📅 Appointments<% if (newCount) { %><span class="pill"><%= newCount %></span><% } %></a>
+    <a href="/admin/appointments/new">➕ Add booking</a>
+    <div class="sep">Website</div>
+    <% Object.entries(resources).forEach(([k, R]) => { %><a href="/admin/<%= k %>" class="<%= on('/' + k) %>"><%= R.icon || '•' %> <%= R.title %></a><% }) %>
+    <a href="/admin/settings" class="<%= on('/settings') %>">⚙️ Website content</a>
+    <div class="sep">Account</div>
+    <a href="/admin/password" class="<%= on('/password') %>">🔑 Change password</a>
+    <a href="/" target="_blank">🌐 View website ↗</a>
+  </nav>
+  <div class="foot">Signed in as <b><%= user && user.username %></b><br>
+    <form method="post" action="/admin/logout"><input type="hidden" name="_csrf" value="<%= csrf %>"><button>Log out</button></form></div>
+</aside>
+<main>
+<% if (flash) { %><div class="flash <%= flash.type %>"><%= flash.msg %></div><% } %>

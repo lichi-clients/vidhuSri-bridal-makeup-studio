@@ -1,0 +1,8 @@
+<a class="scard reveal" href="/services/<%= sv.slug %>">
+  <div class="simg<%= sv.image ? '' : ' noimg' %>"><% if (sv.image) { %><img src="<%= sv.image %>" alt="<%= sv.title %>" loading="lazy"><% } else { %><span class="si-big"><%- icon(sv.icon) %></span><% } %><span class="scat"><%= sv.category %></span></div>
+  <div class="sbody">
+    <h3><%= sv.title %></h3>
+    <p><%= sv.summary %></p>
+    <div class="sfoot"><span class="price"><%= sv.price || 'Ask for price' %></span><span class="more">Details <%- icon('arrow') %></span></div>
+  </div>
+</a>

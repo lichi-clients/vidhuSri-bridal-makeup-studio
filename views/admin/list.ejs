@@ -1,0 +1,27 @@
+<%- include('_top', { pageTitle: R.title }) %>
+<div class="topbar"><h1><%= R.title %></h1><a class="btn" href="/admin/<%= key %>/new">+ Add <%= R.singular.toLowerCase() %></a></div>
+<% if (rows.length) { %>
+<div class="table-wrap"><table>
+  <thead><tr><% R.columns.forEach(c => { %><th><%= c[1] %></th><% }) %><% if (!R.noToggle) { %><th>Visible</th><% } %><th></th></tr></thead>
+  <tbody>
+  <% rows.forEach(r => { %>
+    <tr class="<%= !R.noToggle && !r.active ? 'off' : '' %>">
+      <% R.columns.forEach(([k, , t]) => { const v = k === 'thumb' ? (r.poster || r.file) : r[k]; %>
+        <td><% if (t === 'thumb') { %>
+              <% if (!v) { %><span class="thumb"></span><% } else if (isVideo(v)) { %><video class="thumb" src="<%= v %>#t=1" muted preload="metadata"></video><% } else { %><img class="thumb" src="<%= v %>" alt="" loading="lazy"><% } %>
+            <% } else if (t === 'bool') { %><%= v ? '✅' : '—' %>
+            <% } else if (t === 'trunc') { %><%= String(v || '').slice(0, 90) %><%= String(v || '').length > 90 ? '…' : '' %>
+            <% } else if (k === R.columns[1][0] || (k === 'name' || k === 'title')) { %><a href="/admin/<%= key %>/<%= r.id %>"><b><%= v || '(untitled)' %></b></a>
+            <% } else { %><%= v === null || v === '' ? '—' : v %><% } %></td>
+      <% }) %>
+      <% if (!R.noToggle) { %><td><form method="post" action="/admin/<%= key %>/<%= r.id %>/toggle"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn sm light" title="Show / hide on website"><%= r.active ? '👁 Shown' : '🚫 Hidden' %></button></form></td><% } %>
+      <td><div class="actions">
+        <a class="btn sm light" href="/admin/<%= key %>/<%= r.id %>">Edit</a>
+        <% if (R.publicUrl) { %><a class="btn sm light" href="<%= R.publicUrl(r) %>" target="_blank">View ↗</a><% } %>
+        <form method="post" action="/admin/<%= key %>/<%= r.id %>/delete" data-confirm="Delete this <%= R.singular.toLowerCase() %>? This cannot be undone."><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn sm danger">Delete</button></form>
+      </div></td>
+    </tr>
+  <% }) %>
+  </tbody></table></div>
+<% } else { %><div class="card muted">Nothing here yet. <a href="/admin/<%= key %>/new">Add the first <%= R.singular.toLowerCase() %> →</a></div><% } %>
+<%- include('_bottom') %>

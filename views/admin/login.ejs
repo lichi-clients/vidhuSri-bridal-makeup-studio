@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Admin login · VidhuSri</title><link rel="icon" href="/img/favicon-32.png" type="image/png">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/admin.css"></head>
+<body class="login">
+<div class="card">
+  <img class="login-logo" src="/img/logo-badge-160.png" alt="VidhuSri Bridal Makeup Studio">
+  <h1>Admin login</h1><p class="muted">VidhuSri Bridal Makeup Studio</p>
+  <% if (error) { %><div class="flash error"><%= error %></div><% } %>
+  <form method="post" action="/admin/login" class="form">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <div class="field"><label for="u">Username</label><input type="text" id="u" name="username" autocomplete="username" required autofocus></div>
+    <div class="field"><label for="p">Password</label><input type="password" id="p" name="password" autocomplete="current-password" required></div>
+    <button class="btn gold">Log in</button>
+  </form>
+  <p style="margin-top:18px"><a href="/" class="muted">← Back to website</a></p>
+</div>
+</body></html>

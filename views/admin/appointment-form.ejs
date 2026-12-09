@@ -1,0 +1,34 @@
+<% const editing = typeof id !== 'undefined'; %>
+<%- include('_top', { pageTitle: editing ? 'Edit booking #' + id : 'Add booking' }) %>
+<div class="topbar"><h1><%= editing ? 'Edit booking #' + id : 'Add a booking' %></h1><a class="btn light" href="<%= editing ? '/admin/appointments/' + id : '/admin/appointments' %>">← Back</a></div>
+<% if (!editing) { %><p class="muted" style="margin-top:-12px">For phone calls, WhatsApp messages and walk-ins. The time slot will be counted on the website so it is not double-booked.</p><% } %>
+<% if (error) { %><div class="flash error"><%= error %></div><% } %>
+<form class="card form" method="post" action="<%= editing ? '/admin/appointments/' + id + '/edit' : '/admin/appointments/new' %>">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <div class="field"><label for="k">Type</label><select id="k" name="kind"><% Object.entries(KINDS).forEach(([v, l]) => { %><option value="<%= v %>" <%= form.kind === v ? 'selected' : '' %>><%= l %></option><% }) %></select></div>
+  <div class="two">
+    <div class="field"><label for="n">Client name *</label><input type="text" id="n" name="name" value="<%= form.name || '' %>" required></div>
+    <div class="field"><label for="p">Phone *</label><input type="text" id="p" name="phone" value="<%= form.phone || '' %>" required></div>
+  </div>
+  <div class="two">
+    <div class="field"><label for="sv">Service (for appointments / enquiries)</label>
+      <input type="text" id="sv" name="service" list="svc-list" value="<%= form.service || '' %>" placeholder="Choose or type">
+      <datalist id="svc-list"><% groups.forEach(g => g.items.forEach(x => { %><option value="<%= x.title %>"><% })) %></datalist></div>
+    <div class="field"><label for="co">Course (for academy enquiries)</label><select id="co" name="course"><option value="">—</option><% courses.forEach(c => { %><option <%= form.course === c.title ? 'selected' : '' %>><%= c.title %></option><% }) %></select></div>
+  </div>
+  <div class="two">
+    <div class="field"><label for="d">Date</label><input type="date" id="d" name="appt_date" value="<%= form.appt_date || '' %>"></div>
+    <div class="field"><label for="tm">Time</label><input type="time" id="tm" name="appt_time" value="<%= form.appt_time || '' %>" step="900"></div>
+  </div>
+  <div class="two">
+    <div class="field"><label for="pp">Number of people</label><input type="number" id="pp" name="people" min="1" value="<%= form.people || '' %>"></div>
+    <div class="field"><label for="ap">Client asked for artist</label><select id="ap" name="artist_pref"><option value="">No preference</option><% artists.forEach(m => { %><option <%= form.artist_pref === m.name ? 'selected' : '' %>><%= m.name %></option><% }) %></select></div>
+  </div>
+  <div class="two">
+    <div class="field"><label for="lo">Where</label><select id="lo" name="location"><% LOCATIONS.forEach(l => { %><option <%= (form.location || LOCATIONS[0]) === l ? 'selected' : '' %>><%= l %></option><% }) %></select></div>
+    <div class="field"><label for="adr">Address (home / venue)</label><input type="text" id="adr" name="address" value="<%= form.address || '' %>"></div>
+  </div>
+  <div class="field"><label for="m">Message / details</label><textarea id="m" name="message"><%= form.message || '' %></textarea></div>
+  <div class="actions"><button class="btn"><%= editing ? 'Save changes' : 'Add booking' %></button></div>
+</form>
+<%- include('_bottom') %>

@@ -1,0 +1,11 @@
+<article class="ocard reveal">
+  <% if (o.image) { %><div class="oimg"><img src="<%= o.image %>" alt="<%= o.title %>" loading="lazy"></div><% } %>
+  <div class="obody">
+    <% if (o.badge) { %><span class="obadge"><%= o.badge %></span><% } %>
+    <h3><%= o.title %></h3>
+    <div class="oprice"><% if (o.price) { %><b><%= o.price %></b><% } %><% if (o.old_price) { %><s><%= o.old_price %></s><% } %></div>
+    <ul class="ticks small"><% lines(o.details).forEach(x => { %><li><%- icon('check') %> <%= x %></li><% }) %></ul>
+    <% if (o.valid_till) { %><p class="valid">Valid till <%= o.valid_till %></p><% } %>
+    <a href="/book?offer=<%= o.id %>#form" class="btn btn-dark btn-sm">Book this offer</a>
+  </div>
+</article>

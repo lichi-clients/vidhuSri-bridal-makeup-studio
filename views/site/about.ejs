@@ -1,0 +1,56 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/page-hero', { heading: 'About Us', kicker: s.slogan, lead: s.about_title }) %>
+<section class="section">
+  <div class="container split">
+    <div class="reveal">
+      <div class="kicker">Our story</div>
+      <h2>A bridal studio built on patience &amp; care</h2>
+      <div class="prose"><% lines(s.about_text).forEach(p => { %><p><%= p %></p><% }) %></div>
+      <div class="facts compact">
+        <div><%- icon('sparkle') %><small>Services</small><b><%= services %>+</b></div>
+        <div><%- icon('grad') %><small>Academy courses</small><b><%= courses %></b></div>
+        <% if (s.google_rating) { %><div><%- icon('star') %><small>Google rating</small><b><%= s.google_rating %> ★</b></div><% } %>
+      </div>
+    </div>
+    <div class="about-photos reveal">
+      <figure class="a1"><img src="/media/photos/green-saree-studio.jpg" alt="A client at the VidhuSri studio" loading="lazy"></figure>
+      <figure class="a2"><img src="/media/photos/reception-couple.jpg" alt="Reception look by VidhuSri" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+<section class="section blush">
+  <div class="container">
+    <div class="section-head center"><div><div class="kicker">Why clients choose us</div><h2>The VidhuSri promise</h2></div></div>
+    <div class="why-grid">
+      <div><span class="wi"><%- icon('crown') %></span><b>15+ years of experience</b><small>Bridal looks by Yamuna herself, for every skin and hair type.</small></div>
+      <div><span class="wi"><%- icon('shield') %></span><b>Quality products</b><small>Trusted products for makeup, skin and hair.</small></div>
+      <div><span class="wi"><%- icon('tag') %></span><b>Honest prices</b><small>Reasonable prices and a clear quote before we start.</small></div>
+      <div><span class="wi"><%- icon('heart') %></span><b>Personal attention</b><small>Patient service and helpful advice — every single visit.</small></div>
+    </div>
+  </div>
+</section>
+<% if (team.length) { %>
+<section class="section" id="team">
+  <div class="container">
+    <div class="section-head"><div><div class="kicker">Our team</div><h2>The people behind the looks</h2></div></div>
+    <div class="team-grid">
+      <% team.forEach(m => { %>
+      <article class="tcard reveal">
+        <div class="tphoto"><% if (m.photo) { %><img src="<%= m.photo %>" alt="<%= m.name %>" loading="lazy"><% } else { %><span class="av big"><%= initial(m.name) %></span><% } %></div>
+        <div class="tbody"><h3><%= m.name %></h3><p class="role"><%= m.role %></p><p><%= m.bio %></p>
+          <% if (lines(m.specialties).length) { %><div class="tags"><% lines(m.specialties).forEach(x => { %><span><%= x %></span><% }) %></div><% } %></div>
+      </article>
+      <% }) %>
+    </div>
+  </div>
+</section>
+<% } %>
+<% if (reviews.length) { %>
+<section class="section blush" id="reviews"><div class="container">
+  <div class="section-head"><div><div class="kicker">Reviews</div><h2>In our clients' words</h2></div><% if (s.google_rating) { %><a class="gscore" href="<%= mapsUrl %>" target="_blank" rel="noopener"><b><%= s.google_rating %></b><span class="stars">★★★★★</span><small><%= s.google_reviews ? s.google_reviews + ' Google reviews' : 'Google rating' %></small></a><% } %></div>
+  <%- include('../partials/reviews', { list: reviews }) %>
+</div></section>
+<% } %>
+<%- include('../partials/cta') %>
+<%- include('../partials/footer') %>
